@@ -11,6 +11,7 @@ import pandas as pd
 import joblib
 import tensorflow as tf
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from apscheduler.schedulers.background import BackgroundScheduler
 
@@ -58,6 +59,14 @@ app = FastAPI(
     description="Real-time flood prediction and hotspot mapping "
                  "for Marikina River barangays",
     version="1.0.0",
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 # ── In-memory model cache — loaded once at startup, reused per request ────────
@@ -181,6 +190,7 @@ def run_single_prediction(station: str, horizon: int) -> dict:
         'as_of': str(last_datetime),
         'target_time': str(target_time),
         'predicted_water_level_m': round(w_hat_meters, 3),
+        'recent_rainfall_mm': round(float(r_acc_raw), 2),
         'risk_class': risk_class,
         'probabilities': {
             'Normal': round(proba_dict['Normal'], 4),

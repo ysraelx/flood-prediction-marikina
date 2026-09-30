@@ -37,3 +37,15 @@ models/random_forest/*.pkl
 # Windows system files
 Thumbs.db
 desktop.ini
+
+# Node dependencies (dashboard)
+node_modules/
+dashboard/node_modules/
+dashboard/.env
+
+# Random Forest production models (large, correct path)
+models/rf/production/*.joblib
+models/rf/*.joblib
+
+# Augmented feature files (large — 21 .npz files with 64-dim hidden states)
+data/processed/augmented/*.npz
