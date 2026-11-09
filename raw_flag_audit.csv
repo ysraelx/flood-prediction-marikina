@@ -1,0 +1,8 @@
+station,readings,pct_starred,pct_flat48,p_change_if_starred,p_change_if_not_starred,pct_flat48_that_is_starred
+Sto Nino,104976,6.3,3.5,0.0134,0.4217,95.7
+Tumana Bridge,104976,39.4,22.6,0.0055,0.3787,88.8
+Rodriguez,104544,24.2,21.2,0.0005,0.3985,99.9
+Nangka,104688,65.9,89.2,0.0,0.0676,70.1
+San Mateo-1,104832,10.9,17.8,0.0119,0.2658,36.9
+Montalban,104832,61.1,73.2,0.0,0.099,65.5
+Burgos,104832,3.8,1.9,0.0097,0.1795,69.1

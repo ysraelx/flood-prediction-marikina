@@ -17,8 +17,8 @@ export const STATIONS = [
   },
   {
     name: 'Rodriguez',
-    lat: 14.7310,
-    lng: 121.1454,
+    lat: 14.7420,
+    lng: 121.1520,
     thresholds: { alert: 28.80, critical: 30.70 },
     coordConfidence: 'approximate',
   },

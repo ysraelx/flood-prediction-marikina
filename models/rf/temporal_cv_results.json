@@ -1,0 +1,2561 @@
+{
+  "protocol": {
+    "n_splits": 5,
+    "gap_rows": 48,
+    "pca_components": 10
+  },
+  "aggregate": {
+    "n_combos_total": 21,
+    "n_combos_usable": 15,
+    "mean_test_macro_f1_M2": 0.6655100368692558,
+    "mean_train_test_gap_M2": 0.2792114687897953,
+    "mean_test_macro_f1_M3": 0.6391503509062152,
+    "mean_train_test_gap_M3": 0.30995187492397147,
+    "mean_test_macro_f1_M4": 0.6243014135779585,
+    "mean_train_test_gap_M4": 0.3576833845011211,
+    "macro_f1": {
+      "mean_delta_M4_minus_M3": -0.01484893732825664,
+      "combos_M4_better": 8,
+      "n": 15,
+      "t": -0.7520221506472848,
+      "p_ttest": 0.4644941214924435,
+      "p_wilcoxon": 0.93408203125
+    },
+    "critical_recall": {
+      "mean_delta_M4_minus_M3": -0.023456031313881322,
+      "combos_M4_better": 3,
+      "n": 15,
+      "t": -1.4004036525950108,
+      "p_ttest": 0.18316419650266505,
+      "p_wilcoxon": 0.1465522456885206
+    }
+  },
+  "per_combination": [
+    {
+      "station": "Sto Nino",
+      "horizon": 1,
+      "n_samples": 16903,
+      "n_valid_folds": 1,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2770,
+          "n_test": 2817,
+          "test_class_counts": {
+            "Normal": 2817,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-03T13:00:00.000000000",
+          "test_end": "2025-03-07T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5587,
+          "n_test": 2817,
+          "test_class_counts": {
+            "Normal": 2817,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-03-07T23:00:00.000000000",
+          "test_end": "2025-07-03T07:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 8404,
+          "n_test": 2817,
+          "test_class_counts": {
+            "Normal": 2782,
+            "Alert": 21,
+            "Critical": 14
+          },
+          "test_start": "2025-07-03T08:00:00.000000000",
+          "test_end": "2025-11-07T04:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5472595939885659,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9718340752947818
+          },
+          "M3": {
+            "test_macro_f1": 0.5996404171161452,
+            "test_critical_recall": 0.07142857142857142,
+            "train_macro_f1": 0.9642681308161937
+          },
+          "M4": {
+            "test_macro_f1": 0.559284173770155,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9779909757746724
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11221,
+          "n_test": 2817,
+          "test_class_counts": {
+            "Normal": 2817,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-11-07T05:00:00.000000000",
+          "test_end": "2026-03-05T13:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 4,
+          "n_train": 14038,
+          "n_test": 2817,
+          "test_class_counts": {
+            "Normal": 2817,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-03-05T14:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "skipped_combo": "fewer than 2 usable folds"
+    },
+    {
+      "station": "Sto Nino",
+      "horizon": 3,
+      "n_samples": 16901,
+      "n_valid_folds": 1,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2773,
+          "n_test": 2816,
+          "test_class_counts": {
+            "Normal": 2816,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-03T18:00:00.000000000",
+          "test_end": "2025-03-08T02:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5589,
+          "n_test": 2816,
+          "test_class_counts": {
+            "Normal": 2816,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-03-08T03:00:00.000000000",
+          "test_end": "2025-07-03T10:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 8405,
+          "n_test": 2816,
+          "test_class_counts": {
+            "Normal": 2781,
+            "Alert": 21,
+            "Critical": 14
+          },
+          "test_start": "2025-07-03T11:00:00.000000000",
+          "test_end": "2025-11-07T06:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.4851990941371637,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9594151610595625
+          },
+          "M3": {
+            "test_macro_f1": 0.4851990941371637,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9752898514857319
+          },
+          "M4": {
+            "test_macro_f1": 0.4878093638798928,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9847283069852472
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11221,
+          "n_test": 2816,
+          "test_class_counts": {
+            "Normal": 2816,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-11-07T07:00:00.000000000",
+          "test_end": "2026-03-05T14:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 4,
+          "n_train": 14037,
+          "n_test": 2816,
+          "test_class_counts": {
+            "Normal": 2816,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-03-05T15:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "skipped_combo": "fewer than 2 usable folds"
+    },
+    {
+      "station": "Sto Nino",
+      "horizon": 6,
+      "n_samples": 16898,
+      "n_valid_folds": 1,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2770,
+          "n_test": 2816,
+          "test_class_counts": {
+            "Normal": 2816,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-03T18:00:00.000000000",
+          "test_end": "2025-03-08T02:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5586,
+          "n_test": 2816,
+          "test_class_counts": {
+            "Normal": 2816,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-03-08T03:00:00.000000000",
+          "test_end": "2025-07-03T10:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 8402,
+          "n_test": 2816,
+          "test_class_counts": {
+            "Normal": 2781,
+            "Alert": 21,
+            "Critical": 14
+          },
+          "test_start": "2025-07-03T11:00:00.000000000",
+          "test_end": "2025-11-07T06:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.43458202447372124,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9113907404140639
+          },
+          "M3": {
+            "test_macro_f1": 0.4265855903730613,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9429307079126573
+          },
+          "M4": {
+            "test_macro_f1": 0.3309412749671092,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9947516025641026
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11218,
+          "n_test": 2816,
+          "test_class_counts": {
+            "Normal": 2816,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-11-07T07:00:00.000000000",
+          "test_end": "2026-03-05T14:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 4,
+          "n_train": 14034,
+          "n_test": 2816,
+          "test_class_counts": {
+            "Normal": 2816,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-03-05T15:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "skipped_combo": "fewer than 2 usable folds"
+    },
+    {
+      "station": "Tumana Bridge",
+      "horizon": 1,
+      "n_samples": 17244,
+      "n_valid_folds": 1,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2826,
+          "n_test": 2874,
+          "test_class_counts": {
+            "Normal": 2874,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-05T21:00:00.000000000",
+          "test_end": "2025-03-06T17:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5700,
+          "n_test": 2874,
+          "test_class_counts": {
+            "Normal": 2874,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-03-06T18:00:00.000000000",
+          "test_end": "2025-07-04T11:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 8574,
+          "n_test": 2874,
+          "test_class_counts": {
+            "Normal": 2860,
+            "Alert": 7,
+            "Critical": 7
+          },
+          "test_start": "2025-07-04T12:00:00.000000000",
+          "test_end": "2025-11-01T05:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5554390054390054,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9696384662160126
+          },
+          "M3": {
+            "test_macro_f1": 0.5554390054390054,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9892278129491426
+          },
+          "M4": {
+            "test_macro_f1": 0.5554390054390054,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9892278129491426
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11448,
+          "n_test": 2874,
+          "test_class_counts": {
+            "Normal": 2874,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-11-01T06:00:00.000000000",
+          "test_end": "2026-03-02T04:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 4,
+          "n_train": 14322,
+          "n_test": 2874,
+          "test_class_counts": {
+            "Normal": 2874,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-03-02T05:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "skipped_combo": "fewer than 2 usable folds"
+    },
+    {
+      "station": "Tumana Bridge",
+      "horizon": 3,
+      "n_samples": 17242,
+      "n_valid_folds": 1,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2829,
+          "n_test": 2873,
+          "test_class_counts": {
+            "Normal": 2873,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-06T02:00:00.000000000",
+          "test_end": "2025-03-06T21:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5702,
+          "n_test": 2873,
+          "test_class_counts": {
+            "Normal": 2873,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-03-06T22:00:00.000000000",
+          "test_end": "2025-07-04T14:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 8575,
+          "n_test": 2873,
+          "test_class_counts": {
+            "Normal": 2859,
+            "Alert": 7,
+            "Critical": 7
+          },
+          "test_start": "2025-07-04T15:00:00.000000000",
+          "test_end": "2025-11-01T07:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.566375240426648,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9696384730605262
+          },
+          "M3": {
+            "test_macro_f1": 0.4662007919869555,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9892278152301133
+          },
+          "M4": {
+            "test_macro_f1": 0.4662007919869555,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 1.0
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11448,
+          "n_test": 2873,
+          "test_class_counts": {
+            "Normal": 2873,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-11-01T08:00:00.000000000",
+          "test_end": "2026-03-02T05:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 4,
+          "n_train": 14321,
+          "n_test": 2873,
+          "test_class_counts": {
+            "Normal": 2873,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-03-02T06:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "skipped_combo": "fewer than 2 usable folds"
+    },
+    {
+      "station": "Tumana Bridge",
+      "horizon": 6,
+      "n_samples": 17239,
+      "n_valid_folds": 1,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2826,
+          "n_test": 2873,
+          "test_class_counts": {
+            "Normal": 2873,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-06T02:00:00.000000000",
+          "test_end": "2025-03-06T21:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5699,
+          "n_test": 2873,
+          "test_class_counts": {
+            "Normal": 2873,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-03-06T22:00:00.000000000",
+          "test_end": "2025-07-04T14:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 8572,
+          "n_test": 2873,
+          "test_class_counts": {
+            "Normal": 2859,
+            "Alert": 7,
+            "Critical": 7
+          },
+          "test_start": "2025-07-04T15:00:00.000000000",
+          "test_end": "2025-11-01T07:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.36713900134952765,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.969638452522179
+          },
+          "M3": {
+            "test_macro_f1": 0.36217872268248336,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.969638452522179
+          },
+          "M4": {
+            "test_macro_f1": 0.3691468080560896,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 1.0
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11445,
+          "n_test": 2873,
+          "test_class_counts": {
+            "Normal": 2873,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-11-01T08:00:00.000000000",
+          "test_end": "2026-03-02T05:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 4,
+          "n_train": 14318,
+          "n_test": 2873,
+          "test_class_counts": {
+            "Normal": 2873,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-03-02T06:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "skipped_combo": "fewer than 2 usable folds"
+    },
+    {
+      "station": "Rodriguez",
+      "horizon": 1,
+      "n_samples": 15655,
+      "n_valid_folds": 2,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2562,
+          "n_test": 2609,
+          "test_class_counts": {
+            "Normal": 2609,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-10-31T12:00:00.000000000",
+          "test_end": "2025-02-18T04:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5171,
+          "n_test": 2609,
+          "test_class_counts": {
+            "Normal": 2609,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-02-18T05:00:00.000000000",
+          "test_end": "2025-06-08T00:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 7780,
+          "n_test": 2609,
+          "test_class_counts": {
+            "Normal": 2428,
+            "Alert": 178,
+            "Critical": 3
+          },
+          "test_start": "2025-06-08T01:00:00.000000000",
+          "test_end": "2025-09-24T17:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.6500081226856528,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9983920943709764
+          },
+          "M3": {
+            "test_macro_f1": 0.6451038050925573,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9994624467875702
+          },
+          "M4": {
+            "test_macro_f1": 0.6442875300098856,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9994624467875702
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 10389,
+          "n_test": 2609,
+          "test_class_counts": {
+            "Normal": 2596,
+            "Alert": 13,
+            "Critical": 0
+          },
+          "test_start": "2025-09-24T18:00:00.000000000",
+          "test_end": "2026-01-25T02:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.7326813829847789,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9285104216464767
+          },
+          "M3": {
+            "test_macro_f1": 0.7707945321010647,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.8830645235990539
+          },
+          "M4": {
+            "test_macro_f1": 0.8696961264867256,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9955113523254283
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 12998,
+          "n_test": 2609,
+          "test_class_counts": {
+            "Normal": 2609,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-01-25T03:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.6913447528352159,
+        "train_macro_f1": 0.9634512580087266,
+        "train_test_gap": 0.27210650517351065,
+        "test_critical_recall": 0.0
+      },
+      "M3": {
+        "test_macro_f1": 0.707949168596811,
+        "train_macro_f1": 0.941263485193312,
+        "train_test_gap": 0.23331431659650104,
+        "test_critical_recall": 0.0
+      },
+      "M4": {
+        "test_macro_f1": 0.7569918282483056,
+        "train_macro_f1": 0.9974868995564993,
+        "train_test_gap": 0.2404950713081937,
+        "test_critical_recall": 0.0
+      },
+      "delta_macro_f1": 0.04904265965149457,
+      "delta_critical_recall": 0.0,
+      "n_folds_with_critical": 1
+    },
+    {
+      "station": "Rodriguez",
+      "horizon": 3,
+      "n_samples": 15653,
+      "n_valid_folds": 2,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2565,
+          "n_test": 2608,
+          "test_class_counts": {
+            "Normal": 2608,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-10-31T17:00:00.000000000",
+          "test_end": "2025-02-18T08:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5173,
+          "n_test": 2608,
+          "test_class_counts": {
+            "Normal": 2608,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-02-18T09:00:00.000000000",
+          "test_end": "2025-06-08T03:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 7781,
+          "n_test": 2608,
+          "test_class_counts": {
+            "Normal": 2427,
+            "Alert": 178,
+            "Critical": 3
+          },
+          "test_start": "2025-06-08T04:00:00.000000000",
+          "test_end": "2025-09-24T19:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.6253127736947784,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9989264866917466
+          },
+          "M3": {
+            "test_macro_f1": 0.6182617671440284,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9973280468499853
+          },
+          "M4": {
+            "test_macro_f1": 0.6182617671440284,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9989264866917466
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 10389,
+          "n_test": 2608,
+          "test_class_counts": {
+            "Normal": 2595,
+            "Alert": 13,
+            "Critical": 0
+          },
+          "test_start": "2025-09-24T20:00:00.000000000",
+          "test_end": "2026-01-25T03:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.6791112986008578,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9005416112286527
+          },
+          "M3": {
+            "test_macro_f1": 0.6879636276621202,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9891436072860665
+          },
+          "M4": {
+            "test_macro_f1": 0.7317907186013626,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9917975426590969
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 12997,
+          "n_test": 2608,
+          "test_class_counts": {
+            "Normal": 2608,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-01-25T04:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.6522120361478181,
+        "train_macro_f1": 0.9497340489601996,
+        "train_test_gap": 0.29752201281238155,
+        "test_critical_recall": 0.0
+      },
+      "M3": {
+        "test_macro_f1": 0.6531126974030743,
+        "train_macro_f1": 0.9932358270680259,
+        "train_test_gap": 0.3401231296649516,
+        "test_critical_recall": 0.0
+      },
+      "M4": {
+        "test_macro_f1": 0.6750262428726954,
+        "train_macro_f1": 0.9953620146754217,
+        "train_test_gap": 0.3203357718027263,
+        "test_critical_recall": 0.0
+      },
+      "delta_macro_f1": 0.02191354546962121,
+      "delta_critical_recall": 0.0,
+      "n_folds_with_critical": 1
+    },
+    {
+      "station": "Rodriguez",
+      "horizon": 6,
+      "n_samples": 15650,
+      "n_valid_folds": 2,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2562,
+          "n_test": 2608,
+          "test_class_counts": {
+            "Normal": 2608,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-10-31T17:00:00.000000000",
+          "test_end": "2025-02-18T08:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5170,
+          "n_test": 2608,
+          "test_class_counts": {
+            "Normal": 2608,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-02-18T09:00:00.000000000",
+          "test_end": "2025-06-08T03:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 7778,
+          "n_test": 2608,
+          "test_class_counts": {
+            "Normal": 2427,
+            "Alert": 178,
+            "Critical": 3
+          },
+          "test_start": "2025-06-08T04:00:00.000000000",
+          "test_end": "2025-09-24T19:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5828687287433442,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9967794060888564
+          },
+          "M3": {
+            "test_macro_f1": 0.5888916377556206,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9957435571153939
+          },
+          "M4": {
+            "test_macro_f1": 0.5873037678106708,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9978592565065995
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 10386,
+          "n_test": 2608,
+          "test_class_counts": {
+            "Normal": 2595,
+            "Alert": 13,
+            "Critical": 0
+          },
+          "test_start": "2025-09-24T20:00:00.000000000",
+          "test_end": "2026-01-25T03:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5776651670925773,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9854780257738645
+          },
+          "M3": {
+            "test_macro_f1": 0.5831641518994228,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9849125876132955
+          },
+          "M4": {
+            "test_macro_f1": 0.5829155982022224,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9924670455504897
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 12994,
+          "n_test": 2608,
+          "test_class_counts": {
+            "Normal": 2608,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-01-25T04:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.5802669479179607,
+        "train_macro_f1": 0.9911287159313604,
+        "train_test_gap": 0.4108617680133997,
+        "test_critical_recall": 0.0
+      },
+      "M3": {
+        "test_macro_f1": 0.5860278948275217,
+        "train_macro_f1": 0.9903280723643446,
+        "train_test_gap": 0.4043001775368229,
+        "test_critical_recall": 0.0
+      },
+      "M4": {
+        "test_macro_f1": 0.5851096830064466,
+        "train_macro_f1": 0.9951631510285446,
+        "train_test_gap": 0.41005346802209797,
+        "test_critical_recall": 0.0
+      },
+      "delta_macro_f1": -0.0009182118210750989,
+      "delta_critical_recall": 0.0,
+      "n_folds_with_critical": 1
+    },
+    {
+      "station": "Nangka",
+      "horizon": 1,
+      "n_samples": 16938,
+      "n_valid_folds": 2,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2775,
+          "n_test": 2823,
+          "test_class_counts": {
+            "Normal": 2823,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-05T17:00:00.000000000",
+          "test_end": "2025-03-14T10:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5598,
+          "n_test": 2823,
+          "test_class_counts": {
+            "Normal": 2823,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-03-14T11:00:00.000000000",
+          "test_end": "2025-07-10T01:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 8421,
+          "n_test": 2823,
+          "test_class_counts": {
+            "Normal": 2716,
+            "Alert": 91,
+            "Critical": 16
+          },
+          "test_start": "2025-07-10T02:00:00.000000000",
+          "test_end": "2025-11-06T16:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.804743671670665,
+            "test_critical_recall": 0.875,
+            "train_macro_f1": 0.9750647572072682
+          },
+          "M3": {
+            "test_macro_f1": 0.8078501066640461,
+            "test_critical_recall": 0.6875,
+            "train_macro_f1": 0.9725137822325238
+          },
+          "M4": {
+            "test_macro_f1": 0.8287500733278481,
+            "test_critical_recall": 0.75,
+            "train_macro_f1": 0.9773116455173207
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11244,
+          "n_test": 2823,
+          "test_class_counts": {
+            "Normal": 519,
+            "Alert": 2304,
+            "Critical": 0
+          },
+          "test_start": "2025-11-06T17:00:00.000000000",
+          "test_end": "2026-03-05T07:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.9923101342410556,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9675153883587564
+          },
+          "M3": {
+            "test_macro_f1": 0.9741289266328752,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9557796853469193
+          },
+          "M4": {
+            "test_macro_f1": 0.9793635586268037,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9682297244333299
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 14067,
+          "n_test": 2823,
+          "test_class_counts": {
+            "Normal": 2823,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-03-05T08:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.8985269029558602,
+        "train_macro_f1": 0.9712900727830123,
+        "train_test_gap": 0.07276316982715203,
+        "test_critical_recall": 0.875
+      },
+      "M3": {
+        "test_macro_f1": 0.8909895166484607,
+        "train_macro_f1": 0.9641467337897216,
+        "train_test_gap": 0.07315721714126089,
+        "test_critical_recall": 0.6875
+      },
+      "M4": {
+        "test_macro_f1": 0.9040568159773259,
+        "train_macro_f1": 0.9727706849753253,
+        "train_test_gap": 0.06871386899799936,
+        "test_critical_recall": 0.75
+      },
+      "delta_macro_f1": 0.013067299328865245,
+      "delta_critical_recall": 0.0625,
+      "n_folds_with_critical": 1
+    },
+    {
+      "station": "Nangka",
+      "horizon": 3,
+      "n_samples": 16936,
+      "n_valid_folds": 2,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2778,
+          "n_test": 2822,
+          "test_class_counts": {
+            "Normal": 2822,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-05T22:00:00.000000000",
+          "test_end": "2025-03-14T14:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5600,
+          "n_test": 2822,
+          "test_class_counts": {
+            "Normal": 2822,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-03-14T15:00:00.000000000",
+          "test_end": "2025-07-10T04:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 8422,
+          "n_test": 2822,
+          "test_class_counts": {
+            "Normal": 2715,
+            "Alert": 91,
+            "Critical": 16
+          },
+          "test_start": "2025-07-10T05:00:00.000000000",
+          "test_end": "2025-11-06T18:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.7225492489731549,
+            "test_critical_recall": 0.6875,
+            "train_macro_f1": 0.966021020320463
+          },
+          "M3": {
+            "test_macro_f1": 0.6454306771379942,
+            "test_critical_recall": 0.375,
+            "train_macro_f1": 0.9728365433884286
+          },
+          "M4": {
+            "test_macro_f1": 0.6632984568063874,
+            "test_critical_recall": 0.5,
+            "train_macro_f1": 0.9804712536839877
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11244,
+          "n_test": 2822,
+          "test_class_counts": {
+            "Normal": 518,
+            "Alert": 2304,
+            "Critical": 0
+          },
+          "test_start": "2025-11-06T19:00:00.000000000",
+          "test_end": "2026-03-05T08:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.9681787787104537,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9237656222116005
+          },
+          "M3": {
+            "test_macro_f1": 0.9075463858442582,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9355417887723521
+          },
+          "M4": {
+            "test_macro_f1": 0.363503396790527,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9582356513216285
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 14066,
+          "n_test": 2822,
+          "test_class_counts": {
+            "Normal": 2822,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-03-05T09:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.8453640138418043,
+        "train_macro_f1": 0.9448933212660318,
+        "train_test_gap": 0.0995293074242275,
+        "test_critical_recall": 0.6875
+      },
+      "M3": {
+        "test_macro_f1": 0.7764885314911262,
+        "train_macro_f1": 0.9541891660803903,
+        "train_test_gap": 0.1777006345892641,
+        "test_critical_recall": 0.375
+      },
+      "M4": {
+        "test_macro_f1": 0.5134009267984572,
+        "train_macro_f1": 0.969353452502808,
+        "train_test_gap": 0.45595252570435085,
+        "test_critical_recall": 0.5
+      },
+      "delta_macro_f1": -0.26308760469266895,
+      "delta_critical_recall": 0.125,
+      "n_folds_with_critical": 1
+    },
+    {
+      "station": "Nangka",
+      "horizon": 6,
+      "n_samples": 16933,
+      "n_valid_folds": 2,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2775,
+          "n_test": 2822,
+          "test_class_counts": {
+            "Normal": 2822,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-05T22:00:00.000000000",
+          "test_end": "2025-03-14T14:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5597,
+          "n_test": 2822,
+          "test_class_counts": {
+            "Normal": 2822,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-03-14T15:00:00.000000000",
+          "test_end": "2025-07-10T04:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 2,
+          "n_train": 8419,
+          "n_test": 2822,
+          "test_class_counts": {
+            "Normal": 2715,
+            "Alert": 91,
+            "Critical": 16
+          },
+          "test_start": "2025-07-10T05:00:00.000000000",
+          "test_end": "2025-11-06T18:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5512264688999878,
+            "test_critical_recall": 0.25,
+            "train_macro_f1": 0.9341025150109773
+          },
+          "M3": {
+            "test_macro_f1": 0.5155673119171074,
+            "test_critical_recall": 0.25,
+            "train_macro_f1": 0.9148170655711293
+          },
+          "M4": {
+            "test_macro_f1": 0.45477826153376105,
+            "test_critical_recall": 0.1875,
+            "train_macro_f1": 0.9888084473744044
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11241,
+          "n_test": 2822,
+          "test_class_counts": {
+            "Normal": 518,
+            "Alert": 2304,
+            "Critical": 0
+          },
+          "test_start": "2025-11-06T19:00:00.000000000",
+          "test_end": "2026-03-05T08:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.9480783353733171,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.8978510993399884
+          },
+          "M3": {
+            "test_macro_f1": 0.3598045724640359,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.8864367020644579
+          },
+          "M4": {
+            "test_macro_f1": 0.33183625323093036,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9692615715632051
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 14063,
+          "n_test": 2822,
+          "test_class_counts": {
+            "Normal": 2822,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-03-05T09:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.7496524021366524,
+        "train_macro_f1": 0.9159768071754828,
+        "train_test_gap": 0.1663244050388304,
+        "test_critical_recall": 0.25
+      },
+      "M3": {
+        "test_macro_f1": 0.43768594219057166,
+        "train_macro_f1": 0.9006268838177935,
+        "train_test_gap": 0.4629409416272219,
+        "test_critical_recall": 0.25
+      },
+      "M4": {
+        "test_macro_f1": 0.39330725738234573,
+        "train_macro_f1": 0.9790350094688047,
+        "train_test_gap": 0.585727752086459,
+        "test_critical_recall": 0.1875
+      },
+      "delta_macro_f1": -0.04437868480822593,
+      "delta_critical_recall": -0.0625,
+      "n_folds_with_critical": 1
+    },
+    {
+      "station": "San Mateo-1",
+      "horizon": 1,
+      "n_samples": 15821,
+      "n_valid_folds": 2,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2593,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2636,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-10-27T04:00:00.000000000",
+          "test_end": "2025-02-14T23:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5229,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2475,
+            "Alert": 23,
+            "Critical": 138
+          },
+          "test_start": "2025-02-15T00:00:00.000000000",
+          "test_end": "2025-06-05T22:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.395161007590991,
+            "test_critical_recall": 0.07246376811594203,
+            "train_macro_f1": 0.995748381486134
+          },
+          "M3": {
+            "test_macro_f1": 0.5519414473724062,
+            "test_critical_recall": 0.5579710144927537,
+            "train_macro_f1": 0.9806680940497827
+          },
+          "M4": {
+            "test_macro_f1": 0.5304907118198258,
+            "test_critical_recall": 0.5,
+            "train_macro_f1": 0.9916022419791264
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 7865,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2572,
+            "Alert": 19,
+            "Critical": 45
+          },
+          "test_start": "2025-06-05T23:00:00.000000000",
+          "test_end": "2025-09-23T18:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.7585053860258221,
+            "test_critical_recall": 0.6888888888888889,
+            "train_macro_f1": 0.9122721749358321
+          },
+          "M3": {
+            "test_macro_f1": 0.7281483736275779,
+            "test_critical_recall": 0.6444444444444445,
+            "train_macro_f1": 0.9207363452031312
+          },
+          "M4": {
+            "test_macro_f1": 0.670977548528569,
+            "test_critical_recall": 0.4222222222222222,
+            "train_macro_f1": 0.9529926169369554
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 10501,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2636,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-09-23T19:00:00.000000000",
+          "test_end": "2026-01-12T14:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 4,
+          "n_train": 13137,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2636,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-01-12T15:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.5768331968084065,
+        "train_macro_f1": 0.954010278210983,
+        "train_test_gap": 0.37717708140257655,
+        "test_critical_recall": 0.38067632850241545
+      },
+      "M3": {
+        "test_macro_f1": 0.6400449104999921,
+        "train_macro_f1": 0.950702219626457,
+        "train_test_gap": 0.31065730912646483,
+        "test_critical_recall": 0.6012077294685991
+      },
+      "M4": {
+        "test_macro_f1": 0.6007341301741973,
+        "train_macro_f1": 0.9722974294580409,
+        "train_test_gap": 0.3715632992838436,
+        "test_critical_recall": 0.46111111111111114
+      },
+      "delta_macro_f1": -0.039310780325794714,
+      "delta_critical_recall": -0.14009661835748796,
+      "n_folds_with_critical": 2
+    },
+    {
+      "station": "San Mateo-1",
+      "horizon": 3,
+      "n_samples": 15819,
+      "n_valid_folds": 2,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2591,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2636,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-10-27T04:00:00.000000000",
+          "test_end": "2025-02-14T23:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5227,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2475,
+            "Alert": 23,
+            "Critical": 138
+          },
+          "test_start": "2025-02-15T00:00:00.000000000",
+          "test_end": "2025-06-05T22:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.44370304140818745,
+            "test_critical_recall": 0.2826086956521739,
+            "train_macro_f1": 0.9759970525927972
+          },
+          "M3": {
+            "test_macro_f1": 0.4049376724554718,
+            "test_critical_recall": 0.15942028985507245,
+            "train_macro_f1": 0.9685422560125637
+          },
+          "M4": {
+            "test_macro_f1": 0.40900799979747343,
+            "test_critical_recall": 0.1956521739130435,
+            "train_macro_f1": 1.0
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 7863,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2572,
+            "Alert": 19,
+            "Critical": 45
+          },
+          "test_start": "2025-06-05T23:00:00.000000000",
+          "test_end": "2025-09-23T18:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5401777615272165,
+            "test_critical_recall": 0.28888888888888886,
+            "train_macro_f1": 0.8435901886427665
+          },
+          "M3": {
+            "test_macro_f1": 0.4848187688079708,
+            "test_critical_recall": 0.2,
+            "train_macro_f1": 0.8946830414456315
+          },
+          "M4": {
+            "test_macro_f1": 0.39798365210197734,
+            "test_critical_recall": 0.044444444444444446,
+            "train_macro_f1": 0.9700762898868959
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 10499,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2636,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-09-23T19:00:00.000000000",
+          "test_end": "2026-01-12T14:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 4,
+          "n_train": 13135,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2636,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-01-12T15:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.491940401467702,
+        "train_macro_f1": 0.9097936206177819,
+        "train_test_gap": 0.4178532191500799,
+        "test_critical_recall": 0.2857487922705314
+      },
+      "M3": {
+        "test_macro_f1": 0.44487822063172133,
+        "train_macro_f1": 0.9316126487290977,
+        "train_test_gap": 0.4867344280973763,
+        "test_critical_recall": 0.17971014492753623
+      },
+      "M4": {
+        "test_macro_f1": 0.4034958259497254,
+        "train_macro_f1": 0.985038144943448,
+        "train_test_gap": 0.5815423189937226,
+        "test_critical_recall": 0.12004830917874397
+      },
+      "delta_macro_f1": -0.04138239468199592,
+      "delta_critical_recall": -0.05966183574879226,
+      "n_folds_with_critical": 2
+    },
+    {
+      "station": "San Mateo-1",
+      "horizon": 6,
+      "n_samples": 15816,
+      "n_valid_folds": 2,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2588,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2636,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-10-27T04:00:00.000000000",
+          "test_end": "2025-02-14T23:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5224,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2475,
+            "Alert": 23,
+            "Critical": 138
+          },
+          "test_start": "2025-02-15T00:00:00.000000000",
+          "test_end": "2025-06-05T22:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.3561140800457196,
+            "test_critical_recall": 0.08695652173913043,
+            "train_macro_f1": 0.965226853227147
+          },
+          "M3": {
+            "test_macro_f1": 0.33953999104646543,
+            "test_critical_recall": 0.028985507246376812,
+            "train_macro_f1": 0.955168258886307
+          },
+          "M4": {
+            "test_macro_f1": 0.34146987339935425,
+            "test_critical_recall": 0.028985507246376812,
+            "train_macro_f1": 0.9957483503329941
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 7860,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2572,
+            "Alert": 19,
+            "Critical": 45
+          },
+          "test_start": "2025-06-05T23:00:00.000000000",
+          "test_end": "2025-09-23T18:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.42787758070486953,
+            "test_critical_recall": 0.2,
+            "train_macro_f1": 0.8531614909538252
+          },
+          "M3": {
+            "test_macro_f1": 0.3610043119748489,
+            "test_critical_recall": 0.022222222222222223,
+            "train_macro_f1": 0.8947199319616962
+          },
+          "M4": {
+            "test_macro_f1": 0.3860129509713228,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9862051336023748
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 10496,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2636,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2025-09-23T19:00:00.000000000",
+          "test_end": "2026-01-12T14:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 4,
+          "n_train": 13132,
+          "n_test": 2636,
+          "test_class_counts": {
+            "Normal": 2636,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2026-01-12T15:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.39199583037529456,
+        "train_macro_f1": 0.9091941720904861,
+        "train_test_gap": 0.5171983417151915,
+        "test_critical_recall": 0.14347826086956522
+      },
+      "M3": {
+        "test_macro_f1": 0.35027215151065716,
+        "train_macro_f1": 0.9249440954240016,
+        "train_test_gap": 0.5746719439133444,
+        "test_critical_recall": 0.025603864734299518
+      },
+      "M4": {
+        "test_macro_f1": 0.3637414121853385,
+        "train_macro_f1": 0.9909767419676845,
+        "train_test_gap": 0.627235329782346,
+        "test_critical_recall": 0.014492753623188406
+      },
+      "delta_macro_f1": 0.013469260674681377,
+      "delta_critical_recall": -0.011111111111111112,
+      "n_folds_with_critical": 2
+    },
+    {
+      "station": "Montalban",
+      "horizon": 1,
+      "n_samples": 16962,
+      "n_valid_folds": 4,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2779,
+          "n_test": 2827,
+          "test_class_counts": {
+            "Normal": 2827,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-05T21:00:00.000000000",
+          "test_end": "2025-03-14T18:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5606,
+          "n_test": 2827,
+          "test_class_counts": {
+            "Normal": 2816,
+            "Alert": 11,
+            "Critical": 0
+          },
+          "test_start": "2025-03-14T19:00:00.000000000",
+          "test_end": "2025-07-10T13:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.7681646711497457,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9875191225476022
+          },
+          "M3": {
+            "test_macro_f1": 0.7718394886363635,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9918302827526156
+          },
+          "M4": {
+            "test_macro_f1": 0.7491125310614128,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9918302827526156
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 8433,
+          "n_test": 2827,
+          "test_class_counts": {
+            "Normal": 2327,
+            "Alert": 314,
+            "Critical": 186
+          },
+          "test_start": "2025-07-10T14:00:00.000000000",
+          "test_end": "2025-11-06T08:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.9643124610409194,
+            "test_critical_recall": 0.989247311827957,
+            "train_macro_f1": 0.9790397356990033
+          },
+          "M3": {
+            "test_macro_f1": 0.9623832166460816,
+            "test_critical_recall": 0.978494623655914,
+            "train_macro_f1": 0.9837800863923621
+          },
+          "M4": {
+            "test_macro_f1": 0.9588086982835788,
+            "test_critical_recall": 0.9731182795698925,
+            "train_macro_f1": 0.9916650658805377
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11260,
+          "n_test": 2827,
+          "test_class_counts": {
+            "Normal": 2724,
+            "Alert": 103,
+            "Critical": 0
+          },
+          "test_start": "2025-11-06T09:00:00.000000000",
+          "test_end": "2026-03-05T03:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.8715953307392996,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9774174591643782
+          },
+          "M3": {
+            "test_macro_f1": 0.9017026159320345,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9780774726584753
+          },
+          "M4": {
+            "test_macro_f1": 0.9373186853730591,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.986636858755194
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 14087,
+          "n_test": 2827,
+          "test_class_counts": {
+            "Normal": 2825,
+            "Alert": 2,
+            "Critical": 0
+          },
+          "test_start": "2026-03-05T04:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.7498230088495575,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9788379458699694
+          },
+          "M3": {
+            "test_macro_f1": 0.7498230088495575,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9771747240115687
+          },
+          "M4": {
+            "test_macro_f1": 0.833244853418274,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9852465400691376
+          }
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.8384738679448807,
+        "train_macro_f1": 0.9807035658202382,
+        "train_test_gap": 0.14222969787535755,
+        "test_critical_recall": 0.989247311827957
+      },
+      "M3": {
+        "test_macro_f1": 0.8464370825160094,
+        "train_macro_f1": 0.9827156414537555,
+        "train_test_gap": 0.1362785589377461,
+        "test_critical_recall": 0.978494623655914
+      },
+      "M4": {
+        "test_macro_f1": 0.8696211920340812,
+        "train_macro_f1": 0.9888446868643712,
+        "train_test_gap": 0.11922349483029004,
+        "test_critical_recall": 0.9731182795698925
+      },
+      "delta_macro_f1": 0.0231841095180719,
+      "delta_critical_recall": -0.005376344086021501,
+      "n_folds_with_critical": 1
+    },
+    {
+      "station": "Montalban",
+      "horizon": 3,
+      "n_samples": 16960,
+      "n_valid_folds": 4,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2782,
+          "n_test": 2826,
+          "test_class_counts": {
+            "Normal": 2826,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-06T02:00:00.000000000",
+          "test_end": "2025-03-14T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5608,
+          "n_test": 2826,
+          "test_class_counts": {
+            "Normal": 2815,
+            "Alert": 11,
+            "Critical": 0
+          },
+          "test_start": "2025-03-14T23:00:00.000000000",
+          "test_end": "2025-07-10T16:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5815565031982942,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9655921646197069
+          },
+          "M3": {
+            "test_macro_f1": 0.609868654597089,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9729702318504593
+          },
+          "M4": {
+            "test_macro_f1": 0.49875842497339484,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.987692185582738
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 8434,
+          "n_test": 2826,
+          "test_class_counts": {
+            "Normal": 2326,
+            "Alert": 314,
+            "Critical": 186
+          },
+          "test_start": "2025-07-10T17:00:00.000000000",
+          "test_end": "2025-11-06T10:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.8624943054657285,
+            "test_critical_recall": 0.956989247311828,
+            "train_macro_f1": 0.9307766396490904
+          },
+          "M3": {
+            "test_macro_f1": 0.8577445865516823,
+            "test_critical_recall": 0.9247311827956989,
+            "train_macro_f1": 0.9687915205812955
+          },
+          "M4": {
+            "test_macro_f1": 0.8771299788653497,
+            "test_critical_recall": 0.9354838709677419,
+            "train_macro_f1": 0.9824710474077735
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11260,
+          "n_test": 2826,
+          "test_class_counts": {
+            "Normal": 2723,
+            "Alert": 103,
+            "Critical": 0
+          },
+          "test_start": "2025-11-06T11:00:00.000000000",
+          "test_end": "2026-03-05T04:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5735941663539442,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9423415673707461
+          },
+          "M3": {
+            "test_macro_f1": 0.580680933478148,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9535284228620533
+          },
+          "M4": {
+            "test_macro_f1": 0.881051552208197,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9762763574033406
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 14086,
+          "n_test": 2826,
+          "test_class_counts": {
+            "Normal": 2824,
+            "Alert": 2,
+            "Critical": 0
+          },
+          "test_start": "2026-03-05T05:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.4997344662772172,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9398487534383572
+          },
+          "M3": {
+            "test_macro_f1": 0.49982300884955755,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9556379928362332
+          },
+          "M4": {
+            "test_macro_f1": 0.49982300884955755,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9772169733213624
+          }
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.6293448603237961,
+        "train_macro_f1": 0.9446397812694751,
+        "train_test_gap": 0.315294920945679,
+        "test_critical_recall": 0.956989247311828
+      },
+      "M3": {
+        "test_macro_f1": 0.6370292958691193,
+        "train_macro_f1": 0.9627320420325103,
+        "train_test_gap": 0.325702746163391,
+        "test_critical_recall": 0.9247311827956989
+      },
+      "M4": {
+        "test_macro_f1": 0.6891907412241247,
+        "train_macro_f1": 0.9809141409288036,
+        "train_test_gap": 0.29172339970467887,
+        "test_critical_recall": 0.9354838709677419
+      },
+      "delta_macro_f1": 0.05216144535500555,
+      "delta_critical_recall": 0.010752688172043001,
+      "n_folds_with_critical": 1
+    },
+    {
+      "station": "Montalban",
+      "horizon": 6,
+      "n_samples": 16957,
+      "n_valid_folds": 4,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2779,
+          "n_test": 2826,
+          "test_class_counts": {
+            "Normal": 2826,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-06T02:00:00.000000000",
+          "test_end": "2025-03-14T22:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5605,
+          "n_test": 2826,
+          "test_class_counts": {
+            "Normal": 2815,
+            "Alert": 11,
+            "Critical": 0
+          },
+          "test_start": "2025-03-14T23:00:00.000000000",
+          "test_end": "2025-07-10T16:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.49795700834961804,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9511142686357353
+          },
+          "M3": {
+            "test_macro_f1": 0.4984025559105431,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9572766198286131
+          },
+          "M4": {
+            "test_macro_f1": 0.49884731335343147,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9780032709393218
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 8431,
+          "n_test": 2826,
+          "test_class_counts": {
+            "Normal": 2326,
+            "Alert": 314,
+            "Critical": 186
+          },
+          "test_start": "2025-07-10T17:00:00.000000000",
+          "test_end": "2025-11-06T10:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.7963906760694109,
+            "test_critical_recall": 0.9139784946236559,
+            "train_macro_f1": 0.9143556074175279
+          },
+          "M3": {
+            "test_macro_f1": 0.8334706668084064,
+            "test_critical_recall": 0.8978494623655914,
+            "train_macro_f1": 0.9544795152667392
+          },
+          "M4": {
+            "test_macro_f1": 0.8312022742397875,
+            "test_critical_recall": 0.8225806451612904,
+            "train_macro_f1": 0.9743971852266661
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11257,
+          "n_test": 2826,
+          "test_class_counts": {
+            "Normal": 2723,
+            "Alert": 103,
+            "Critical": 0
+          },
+          "test_start": "2025-11-06T11:00:00.000000000",
+          "test_end": "2026-03-05T04:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5543229884941766,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9186303955058889
+          },
+          "M3": {
+            "test_macro_f1": 0.7044776345716451,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9394265268135628
+          },
+          "M4": {
+            "test_macro_f1": 0.85972718526663,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9754664548788884
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 14083,
+          "n_test": 2826,
+          "test_class_counts": {
+            "Normal": 2824,
+            "Alert": 2,
+            "Critical": 0
+          },
+          "test_start": "2026-03-05T05:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.4997344662772172,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.8865828003274915
+          },
+          "M3": {
+            "test_macro_f1": 0.49875842497339484,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9335994524950908
+          },
+          "M4": {
+            "test_macro_f1": 0.49982300884955755,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9717524704610017
+          }
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.5871012847976056,
+        "train_macro_f1": 0.9176707679716609,
+        "train_test_gap": 0.3305694831740553,
+        "test_critical_recall": 0.9139784946236559
+      },
+      "M3": {
+        "test_macro_f1": 0.6337773205659973,
+        "train_macro_f1": 0.9461955286010014,
+        "train_test_gap": 0.3124182080350041,
+        "test_critical_recall": 0.8978494623655914
+      },
+      "M4": {
+        "test_macro_f1": 0.6723999454273517,
+        "train_macro_f1": 0.9749048453764695,
+        "train_test_gap": 0.3025048999491178,
+        "test_critical_recall": 0.8225806451612904
+      },
+      "delta_macro_f1": 0.038622624861354246,
+      "delta_critical_recall": -0.07526881720430101,
+      "n_folds_with_critical": 1
+    },
+    {
+      "station": "Burgos",
+      "horizon": 1,
+      "n_samples": 16589,
+      "n_valid_folds": 4,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2721,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2764,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-18T02:00:00.000000000",
+          "test_end": "2025-03-25T06:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5485,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2593,
+            "Alert": 170,
+            "Critical": 1
+          },
+          "test_start": "2025-03-25T07:00:00.000000000",
+          "test_end": "2025-07-18T10:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.62549215912342,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9534185342252101
+          },
+          "M3": {
+            "test_macro_f1": 0.5866197410504469,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9356638511080163
+          },
+          "M4": {
+            "test_macro_f1": 0.5781981118097262,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9748336190290307
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 8249,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 1768,
+            "Alert": 945,
+            "Critical": 51
+          },
+          "test_start": "2025-07-18T11:00:00.000000000",
+          "test_end": "2025-11-11T14:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.7892085619974293,
+            "test_critical_recall": 0.3137254901960784,
+            "train_macro_f1": 0.954951143479193
+          },
+          "M3": {
+            "test_macro_f1": 0.7515895794772135,
+            "test_critical_recall": 0.2549019607843137,
+            "train_macro_f1": 0.9340437874338011
+          },
+          "M4": {
+            "test_macro_f1": 0.717169983545587,
+            "test_critical_recall": 0.17647058823529413,
+            "train_macro_f1": 0.9708790382606649
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11013,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2728,
+            "Alert": 36,
+            "Critical": 0
+          },
+          "test_start": "2025-11-11T15:00:00.000000000",
+          "test_end": "2026-03-07T18:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.9662082034354178,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.950156381642025
+          },
+          "M3": {
+            "test_macro_f1": 0.9060305026892139,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9332425296556469
+          },
+          "M4": {
+            "test_macro_f1": 0.9293703873199356,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9790901665030018
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 13777,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2756,
+            "Alert": 8,
+            "Critical": 0
+          },
+          "test_start": "2026-03-07T19:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.737096509204735,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9509615737922071
+          },
+          "M3": {
+            "test_macro_f1": 0.6655777374470659,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9349028902532993
+          },
+          "M4": {
+            "test_macro_f1": 0.4991846348976264,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9771060662910857
+          }
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.7795013584402505,
+        "train_macro_f1": 0.9523719082846588,
+        "train_test_gap": 0.1728705498444083,
+        "test_critical_recall": 0.1568627450980392
+      },
+      "M3": {
+        "test_macro_f1": 0.7274543901659851,
+        "train_macro_f1": 0.9344632646126909,
+        "train_test_gap": 0.2070088744467058,
+        "test_critical_recall": 0.12745098039215685
+      },
+      "M4": {
+        "test_macro_f1": 0.6809807793932189,
+        "train_macro_f1": 0.9754772225209457,
+        "train_test_gap": 0.2944964431277268,
+        "test_critical_recall": 0.08823529411764706
+      },
+      "delta_macro_f1": -0.04647361077276625,
+      "delta_critical_recall": -0.03921568627450979,
+      "n_folds_with_critical": 2
+    },
+    {
+      "station": "Burgos",
+      "horizon": 3,
+      "n_samples": 16587,
+      "n_valid_folds": 4,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2719,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2764,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-18T02:00:00.000000000",
+          "test_end": "2025-03-25T06:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5483,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2593,
+            "Alert": 170,
+            "Critical": 1
+          },
+          "test_start": "2025-03-25T07:00:00.000000000",
+          "test_end": "2025-07-18T10:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5724549386852801,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9416964140014424
+          },
+          "M3": {
+            "test_macro_f1": 0.5539238760724506,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9497811954286876
+          },
+          "M4": {
+            "test_macro_f1": 0.5438633087998929,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9735463371207764
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 8247,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 1768,
+            "Alert": 945,
+            "Critical": 51
+          },
+          "test_start": "2025-07-18T11:00:00.000000000",
+          "test_end": "2025-11-11T14:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.6475442751936401,
+            "test_critical_recall": 0.09803921568627451,
+            "train_macro_f1": 0.9337268493711178
+          },
+          "M3": {
+            "test_macro_f1": 0.6685273031601925,
+            "test_critical_recall": 0.17647058823529413,
+            "train_macro_f1": 0.9432760644732747
+          },
+          "M4": {
+            "test_macro_f1": 0.6313701106719228,
+            "test_critical_recall": 0.058823529411764705,
+            "train_macro_f1": 0.9640447084543006
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11011,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2728,
+            "Alert": 36,
+            "Critical": 0
+          },
+          "test_start": "2025-11-11T15:00:00.000000000",
+          "test_end": "2026-03-07T18:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.8984383611978688,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9423020925662252
+          },
+          "M3": {
+            "test_macro_f1": 0.8373521991924937,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9297095700852552
+          },
+          "M4": {
+            "test_macro_f1": 0.8644599730292999,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.967845304627899
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 13775,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2756,
+            "Alert": 8,
+            "Critical": 0
+          },
+          "test_start": "2026-03-07T19:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.6135670944831251,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9443854829444613
+          },
+          "M3": {
+            "test_macro_f1": 0.4985486211901306,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9292251540298468
+          },
+          "M4": {
+            "test_macro_f1": 0.5900934302239359,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9740565122685978
+          }
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.6830011673899785,
+        "train_macro_f1": 0.9405277097208117,
+        "train_test_gap": 0.25752654233083316,
+        "test_critical_recall": 0.049019607843137254
+      },
+      "M3": {
+        "test_macro_f1": 0.6395879999038169,
+        "train_macro_f1": 0.9379979960042661,
+        "train_test_gap": 0.29840999610044927,
+        "test_critical_recall": 0.08823529411764706
+      },
+      "M4": {
+        "test_macro_f1": 0.657446705681263,
+        "train_macro_f1": 0.9698732156178934,
+        "train_test_gap": 0.31242650993663046,
+        "test_critical_recall": 0.029411764705882353
+      },
+      "delta_macro_f1": 0.017858705777446013,
+      "delta_critical_recall": -0.05882352941176471,
+      "n_folds_with_critical": 2
+    },
+    {
+      "station": "Burgos",
+      "horizon": 6,
+      "n_samples": 16584,
+      "n_valid_folds": 4,
+      "folds": [
+        {
+          "fold": 0,
+          "n_train": 2716,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2764,
+            "Alert": 0,
+            "Critical": 0
+          },
+          "test_start": "2024-11-18T02:00:00.000000000",
+          "test_end": "2025-03-25T06:00:00.000000000",
+          "skipped": "test fold has fewer than 2 classes"
+        },
+        {
+          "fold": 1,
+          "n_train": 5480,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2593,
+            "Alert": 170,
+            "Critical": 1
+          },
+          "test_start": "2025-03-25T07:00:00.000000000",
+          "test_end": "2025-07-18T10:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.5059558409684355,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.91864927172581
+          },
+          "M3": {
+            "test_macro_f1": 0.4897738240026988,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9248595899166815
+          },
+          "M4": {
+            "test_macro_f1": 0.47806605219004145,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.978264065240102
+          }
+        },
+        {
+          "fold": 2,
+          "n_train": 8244,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 1768,
+            "Alert": 945,
+            "Critical": 51
+          },
+          "test_start": "2025-07-18T11:00:00.000000000",
+          "test_end": "2025-11-11T14:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.6024230195960598,
+            "test_critical_recall": 0.058823529411764705,
+            "train_macro_f1": 0.9158000220108043
+          },
+          "M3": {
+            "test_macro_f1": 0.6542133513001943,
+            "test_critical_recall": 0.19607843137254902,
+            "train_macro_f1": 0.9103577190653763
+          },
+          "M4": {
+            "test_macro_f1": 0.5728969219181952,
+            "test_critical_recall": 0.0,
+            "train_macro_f1": 0.9804467872005116
+          }
+        },
+        {
+          "fold": 3,
+          "n_train": 11008,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2728,
+            "Alert": 36,
+            "Critical": 0
+          },
+          "test_start": "2025-11-11T15:00:00.000000000",
+          "test_end": "2026-03-07T18:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.7420762680488708,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9351670290204113
+          },
+          "M3": {
+            "test_macro_f1": 0.8195447665964328,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9221236898916246
+          },
+          "M4": {
+            "test_macro_f1": 0.8458325328309277,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.986632670396956
+          }
+        },
+        {
+          "fold": 4,
+          "n_train": 13772,
+          "n_test": 2764,
+          "test_class_counts": {
+            "Normal": 2756,
+            "Alert": 8,
+            "Critical": 0
+          },
+          "test_start": "2026-03-07T19:00:00.000000000",
+          "test_end": "2026-06-30T22:00:00.000000000",
+          "M2": {
+            "test_macro_f1": 0.4979109900090827,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.932129904342409
+          },
+          "M3": {
+            "test_macro_f1": 0.4985486211901306,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9281781317480426
+          },
+          "M4": {
+            "test_macro_f1": 0.49927536231884057,
+            "test_critical_recall": null,
+            "train_macro_f1": 0.9837538023669663
+          }
+        }
+      ],
+      "M2": {
+        "test_macro_f1": 0.5870915296556122,
+        "train_macro_f1": 0.9254365567748587,
+        "train_test_gap": 0.3383450271192465,
+        "test_critical_recall": 0.029411764705882353
+      },
+      "M3": {
+        "test_macro_f1": 0.6155201407723642,
+        "train_macro_f1": 0.9213797826554313,
+        "train_test_gap": 0.30585964188306713,
+        "test_critical_recall": 0.09803921568627451
+      },
+      "M4": {
+        "test_macro_f1": 0.5990177173145013,
+        "train_macro_f1": 0.982274331301134,
+        "train_test_gap": 0.3832566139866327,
+        "test_critical_recall": 0.0
+      },
+      "delta_macro_f1": -0.016502423457862903,
+      "delta_critical_recall": -0.09803921568627451,
+      "n_folds_with_critical": 2
+    }
+  ]
+}
