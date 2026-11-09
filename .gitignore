@@ -48,4 +48,7 @@ models/rf/production/*.joblib
 models/rf/*.joblib
 
 # Augmented feature files (large — 21 .npz files with 64-dim hidden states)
-data/processed/augmented/*.npz
+data/processed/augmented/*.npzdata/raw/holdout_2026*/
+data/processed/augmented_resid*/
+data/processed/augmented_variants/
+models/lstm_resid*/
