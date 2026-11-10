@@ -52,3 +52,8 @@ data/processed/augmented/*.npzdata/raw/holdout_2026*/
 data/processed/augmented_resid*/
 data/processed/augmented_variants/
 models/lstm_resid*/
+
+
+data/processed/holdout/
+data/processed/combined/
+data/processed/holdout_features/
