@@ -1,0 +1,7 @@
+model,true,pred_Normal,pred_Alert,pred_Critical
+M1,Normal,69222.6,458.4,9.0
+M1,Alert,171.1,1484.0,27.9
+M1,Critical,7.0,11.8,14.2
+M2,Normal,69350.4,339.4,0.2
+M2,Alert,178.2,1483.6,21.3
+M2,Critical,7.0,11.9,14.1
