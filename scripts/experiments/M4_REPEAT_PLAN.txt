@@ -1,0 +1,66 @@
+PLAN: 20-RUN EVALUATION OF THE HYBRID (PAPER M1 AND M2)
+Date written: 2026-11-15
+Written BEFORE any run described here. Group: Mananquil, Penaflor, Songcayauon.
+
+NAMES
+Paper M1 = old M3 (non-augmented hybrid, no H_aug).
+Paper M2 = old M4 (augmented hybrid, PCA 5 components on H_aug).
+Old M1 (standalone LSTM), old M2 (standalone RF) and P0 (no change)
+are not part of the final study. Old files keep the old names.
+
+PURPOSE
+Evaluate M1 and M2 against the Algorithm Evaluation Criteria.
+No claim that the hybrid is better than other models.
+The 20 runs measure seed noise only, on the same test rows.
+They are not a test of significance and do not remove the fact that
+the test period was used in earlier runs.
+
+DESIGN (FIXED, NO TUNING)
+Inputs, class weight balanced_subsample, min_samples_leaf 5, 200 trees,
+Critical decision threshold tau 0.45, PCA 5 components (M2 only),
+as in scripts\experiments\m4_revision.py.
+The LSTM outputs and stored H_aug are fixed. Only the random_state of the
+Random Forest (and of PCA for M2) changes.
+
+RUNS
+20 runs, seeds 1 to 20. The same seeds are used for M1 and M2.
+No run is dropped, repeated, picked or stopped early.
+The script is executed once. If it crashes, the fix and the reason
+are written in this file as an addendum before a rerun.
+The earlier seed-42 result is not part of the 20 runs.
+The headline result is the 20-run mean.
+
+METRICS PER RUN
+Precision, Recall, F1 per class (Normal, Alert, Critical), Accuracy,
+confusion matrix, Critical events caught, false Critical alarms.
+Execution time: seconds for RF fit plus predict on the test rows.
+Peak memory: peak memory during the same step.
+
+REPORTING
+Mean, SD, min, max for each metric. Number of runs meeting each benchmark.
+Mean confusion matrix (one decimal). Full per-run table in an appendix.
+Between M1 and M2: description only (number of seeds where M2 is ahead on
+Critical F1 and Critical Precision). No t-test, no Wilcoxon test.
+
+BENCHMARKS
+Accuracy >= 0.85. Critical Recall >= 0.85. Reported as met or not met.
+Critical Recall is expected to be below 0.85 and will be reported as not met.
+
+CORRECTNESS (UNIT TESTS)
+20 PyTest test cases: the 15 existing plus 5 new real tests.
+The result is reported as it is (passed X of 20).
+
+EVIDENCE
+Screenshots or screen recording of the PyTest run, the 20-run script,
+and the output files, with the date and terminal visible.
+
+LIMITS
+One chronological split, 33 Critical events in the test period.
+The final design was chosen on validation data after an earlier
+evaluation on the same test period.
+
+ADDENDUM (written 2026-11-15, after the run)
+Commit fde86da contained an empty file. The plan text above was saved
+after that commit and before m1_m2_repeat.py was run. Git does not prove
+this order. The plan text was committed only after the run, together
+with the results.
