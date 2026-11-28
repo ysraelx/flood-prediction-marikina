@@ -8,52 +8,45 @@ __pycache__/
 *.pyd
 .Python
 
-# Environment variables
+# Secrets
 .env
+dashboard/.env
 
-# Large raw data files (too big for GitHub)
-data/raw/*.csv
+# Editors and Windows
+.vscode/
+.ipynb_checkpoints/
+Thumbs.db
+desktop.ini
 
-# Checkpoint files
-data/raw/*checkpoint*
+# Node
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+
+# Raw and generated data
+data/raw/
+data/live/
+data/processed/augmented/*.npz
+data/processed/augmented_resid*/
+data/processed/augmented_variants/
+data/processed/holdout/
+data/processed/combined/
+data/processed/holdout_features/
+
+# Scraper logs and probe output
 scraper/wl_progress.txt
 scraper/rf_progress.txt
 scraper/wl_scrape_log.txt
 scraper/rf_scrape_log.txt
 scraper/rainfall_scrape_log.txt
 scraper/scrape_log.txt
+scraper/probe_out/
 
-# Trained model weights (large files)
+# Trained models (large)
 models/lstm/*.h5
 models/lstm/*.keras
-models/random_forest/*.pkl
-
-# Jupyter notebook checkpoints
-.ipynb_checkpoints/
-
-# VS Code settings
-.vscode/
-
-# Windows system files
-Thumbs.db
-desktop.ini
-
-# Node dependencies (dashboard)
-node_modules/
-dashboard/node_modules/
-dashboard/.env
-
-# Random Forest production models (large, correct path)
-models/rf/production/*.joblib
-models/rf/*.joblib
-
-# Augmented feature files (large — 21 .npz files with 64-dim hidden states)
-data/processed/augmented/*.npzdata/raw/holdout_2026*/
-data/processed/augmented_resid*/
-data/processed/augmented_variants/
 models/lstm_resid*/
-
-
-data/processed/holdout/
-data/processed/combined/
-data/processed/holdout_features/
+models/random_forest/*.pkl
+models/rf/*.joblib
+models/rf/production/*.joblib
+models/rf/dashboard_m2/*.joblib
