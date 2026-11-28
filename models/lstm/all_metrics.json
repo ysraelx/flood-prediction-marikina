@@ -1,8 +1,0 @@
-[
-  {
-    "station": "Sto Nino",
-    "horizon": 1,
-    "rmse": 0.1016,
-    "mae": 0.0297,
-    "r2": 0.983,
-    "rmse_pass": 
