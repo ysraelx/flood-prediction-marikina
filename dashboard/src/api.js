@@ -15,10 +15,27 @@ export function fetchHealth() {
   return get('/health')
 }
 
-// Returns { last_updated, count, predictions: [...] } — shape matches
-// src/api/main.py's GET /latest exactly.
+// Returns { last_updated, data_as_of, data_source, count, predictions: [...] } — shape matches
+// src/api/main.py's GET /latest.
 export function fetchLatest() {
   return get('/latest')
+}
+
+// Predictions as if the data ended at one past hour. asOf looks like "2025-10-01 12:00".
+// Same shape as fetchLatest, with mode "replay" and a "skipped" list.
+export async function fetchReplay(asOf) {
+  const res = await fetch(`${BASE_URL}/replay?as_of=${encodeURIComponent(asOf)}`)
+  if (!res.ok) {
+    let detail = ''
+    try {
+      const body = await res.json()
+      detail = body.detail || ''
+    } catch {
+      detail = await res.text().catch(() => '')
+    }
+    throw new Error(detail || `Replay failed (${res.status})`)
+  }
+  return res.json()
 }
 
 export function fetchPredict(station, horizon) {
