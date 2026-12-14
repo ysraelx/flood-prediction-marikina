@@ -87,7 +87,8 @@ export default function HotspotMap({ predictions, selected }) {
       </MapContainer>
       <Legend />
       <p className="text-[11px] text-river/50 px-3 py-2 bg-card">
-        Station-level hotspots. Marker positions are approximate for some stations.
+        Station-level hotspots. Marker positions are approximate for some stations. Critical is set
+        to favour recall: in the evaluation, about 17% of Critical alarms were real Critical rows.
       </p>
     </div>
   )

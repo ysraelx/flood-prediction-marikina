@@ -1,0 +1,253 @@
+{
+  "design": "M2 augmented hybrid (LSTM -> H_aug -> PCA -> Random Forest)",
+  "pca_components": 5,
+  "tau": 0.45,
+  "seed": 1,
+  "rf_settings": {
+    "n_estimators": "200",
+    "max_depth": "None",
+    "min_samples_leaf": "5",
+    "max_features": "sqrt",
+    "class_weight": "balanced_subsample",
+    "n_jobs": "-1"
+  },
+  "lstm_dir": "models\\lstm_resid_clean",
+  "data_dir": "data\\processed\\combined",
+  "train_end": "2025-08-30 00:00:00",
+  "built_at": "2026-11-25T17:56:05",
+  "sklearn": "1.7.2",
+  "tensorflow": "2.21.0",
+  "models": [
+    {
+      "station": "Sto Nino",
+      "horizon": 1,
+      "train_rows": 9590,
+      "class_counts": {
+        "Normal": 9474,
+        "Alert": 84,
+        "Critical": 32
+      },
+      "evaluated": true
+    },
+    {
+      "station": "Sto Nino",
+      "horizon": 3,
+      "train_rows": 9586,
+      "class_counts": {
+        "Normal": 9470,
+        "Alert": 84,
+        "Critical": 32
+      },
+      "evaluated": true
+    },
+    {
+      "station": "Sto Nino",
+      "horizon": 6,
+      "train_rows": 9580,
+      "class_counts": {
+        "Normal": 9464,
+        "Alert": 84,
+        "Critical": 32
+      },
+      "evaluated": true
+    },
+    {
+      "station": "Tumana Bridge",
+      "horizon": 1,
+      "train_rows": 6542,
+      "class_counts": {
+        "Normal": 6503,
+        "Alert": 22,
+        "Critical": 17
+      },
+      "evaluated": false
+    },
+    {
+      "station": "Tumana Bridge",
+      "horizon": 3,
+      "train_rows": 6533,
+      "class_counts": {
+        "Normal": 6496,
+        "Alert": 22,
+        "Critical": 15
+      },
+      "evaluated": false
+    },
+    {
+      "station": "Tumana Bridge",
+      "horizon": 6,
+      "train_rows": 6521,
+      "class_counts": {
+        "Normal": 6487,
+        "Alert": 22,
+        "Critical": 12
+      },
+      "evaluated": false
+    },
+    {
+      "station": "Rodriguez",
+      "horizon": 1,
+      "train_rows": 9623,
+      "class_counts": {
+        "Normal": 9144,
+        "Alert": 475,
+        "Critical": 4
+      },
+      "evaluated": true
+    },
+    {
+      "station": "Rodriguez",
+      "horizon": 3,
+      "train_rows": 9621,
+      "class_counts": {
+        "Normal": 9142,
+        "Alert": 475,
+        "Critical": 4
+      },
+      "evaluated": true
+    },
+    {
+      "station": "Rodriguez",
+      "horizon": 6,
+      "train_rows": 9618,
+      "class_counts": {
+        "Normal": 9139,
+        "Alert": 475,
+        "Critical": 4
+      },
+      "evaluated": true
+    },
+    {
+      "station": "Nangka",
+      "horizon": 1,
+      "train_rows": 1433,
+      "class_counts": {
+        "Normal": 1090,
+        "Alert": 276,
+        "Critical": 67
+      },
+      "evaluated": false
+    },
+    {
+      "station": "Nangka",
+      "horizon": 3,
+      "train_rows": 1389,
+      "class_counts": {
+        "Normal": 1046,
+        "Alert": 276,
+        "Critical": 67
+      },
+      "evaluated": false
+    },
+    {
+      "station": "Nangka",
+      "horizon": 6,
+      "train_rows": 1340,
+      "class_counts": {
+        "Normal": 999,
+        "Alert": 274,
+        "Critical": 67
+      },
+      "evaluated": false
+    },
+    {
+      "station": "San Mateo-1",
+      "horizon": 1,
+      "train_rows": 8337,
+      "class_counts": {
+        "Normal": 8058,
+        "Critical": 198,
+        "Alert": 81
+      },
+      "evaluated": true
+    },
+    {
+      "station": "San Mateo-1",
+      "horizon": 3,
+      "train_rows": 8325,
+      "class_counts": {
+        "Normal": 8046,
+        "Critical": 198,
+        "Alert": 81
+      },
+      "evaluated": true
+    },
+    {
+      "station": "San Mateo-1",
+      "horizon": 6,
+      "train_rows": 8307,
+      "class_counts": {
+        "Normal": 8028,
+        "Critical": 198,
+        "Alert": 81
+      },
+      "evaluated": true
+    },
+    {
+      "station": "Montalban",
+      "horizon": 1,
+      "train_rows": 2470,
+      "class_counts": {
+        "Normal": 1834,
+        "Alert": 370,
+        "Critical": 266
+      },
+      "evaluated": false
+    },
+    {
+      "station": "Montalban",
+      "horizon": 3,
+      "train_rows": 2426,
+      "class_counts": {
+        "Normal": 1796,
+        "Alert": 364,
+        "Critical": 266
+      },
+      "evaluated": false
+    },
+    {
+      "station": "Montalban",
+      "horizon": 6,
+      "train_rows": 2363,
+      "class_counts": {
+        "Normal": 1743,
+        "Alert": 354,
+        "Critical": 266
+      },
+      "evaluated": false
+    },
+    {
+      "station": "Burgos",
+      "horizon": 1,
+      "train_rows": 9225,
+      "class_counts": {
+        "Normal": 8163,
+        "Alert": 980,
+        "Critical": 82
+      },
+      "evaluated": true
+    },
+    {
+      "station": "Burgos",
+      "horizon": 3,
+      "train_rows": 9221,
+      "class_counts": {
+        "Normal": 8159,
+        "Alert": 980,
+        "Critical": 82
+      },
+      "evaluated": true
+    },
+    {
+      "station": "Burgos",
+      "horizon": 6,
+      "train_rows": 9215,
+      "class_counts": {
+        "Normal": 8153,
+        "Alert": 980,
+        "Critical": 82
+      },
+      "evaluated": true
+    }
+  ]
+}

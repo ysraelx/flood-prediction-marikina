@@ -12,24 +12,31 @@ import PerformancePage from './pages/PerformancePage'
 // The data is "old" when its last reading is more than this many hours behind now.
 const OLD_DATA_HOURS = 6
 // Hours up to this time were used to build the models (LSTM training and validation, RF training).
-// The test period starts on 2025-09-01.
 const TRAINING_ENDS = new Date('2025-08-31T23:59:00')
+// The evaluation period in the paper starts on 2026-07-01.
+const EVALUATION_STARTS = new Date('2026-07-01T00:00:00')
 
 const MODEL_TEXT = 'Augmented hybrid LSTM-Random Forest (M2)'
 
 const NOTICE_END =
-  'must not be used for evacuation or emergency decisions. In the 20-run evaluation the mean Critical Recall was about 43%, below the 85% benchmark.'
+  'is not a validated operational early warning system and must not be used for evacuation or emergency decisions. Live predictions were not scored against later observations.'
 
 // The notice must match what the backend is really doing.
 function prototypeNotice(source) {
   if (source === 'live') {
-    return `Research prototype. It reads the published PAGASA readings about once an hour, with a delay of 1 to 2 hours, and ${NOTICE_END}`
+    return `Research prototype for near-real-time flood prediction. It reads the published PAGASA readings every 10 minutes and makes a new forecast when a new complete hour is available. The data are about one to two hours behind the clock. It ${NOTICE_END}`
   }
   if (source === 'stored') {
-    return `Research prototype. It runs on stored PAGASA data, not a live feed, and ${NOTICE_END}`
+    return `Research prototype. It runs on stored PAGASA data, not the live feed. It ${NOTICE_END}`
   }
-  return `Research prototype. It ${NOTICE_END}`
+  return `Research prototype for near-real-time flood prediction. It ${NOTICE_END}`
 }
+
+const CRITICAL_NOTE =
+  'Critical is set to favour recall. In the evaluation, about 17% of Critical alarms were real Critical rows.'
+
+const NEAR_REAL_TIME_NOTE =
+  'Near-real-time here means the dashboard reads the live PAGASA feed every 10 minutes, makes a new forecast when a new complete hour of data arrives, and uses stored data when the feed fails. It does not mean instantaneous prediction.'
 
 function formatTime(value) {
   if (!value) return null
@@ -82,8 +89,7 @@ export default function App() {
     }
 
     load()
-    // The backend runs its prediction sweep hourly. The dashboard re-reads the
-    // API every 10 minutes (a re-read, not a new prediction).
+    // The dashboard re-reads the API every 10 minutes.
     const interval = setInterval(load, 10 * 60 * 1000)
     return () => {
       cancelled = true
@@ -122,7 +128,9 @@ export default function App() {
   const lastSweep = formatTime(latest?.last_updated)
   const ageHours = dataAgeHours(rawDataAsOf)
   const dataIsOld = !replay && ageHours !== null && ageHours > OLD_DATA_HOURS
-  const replayInTraining = replay ? new Date(replay.asOf.replace(' ', 'T')) <= TRAINING_ENDS : false
+  const replayDate = replay ? new Date(replay.asOf.replace(' ', 'T')) : null
+  const replayInTraining = replayDate ? replayDate <= TRAINING_ENDS : false
+  const replayInEvaluation = replayDate ? replayDate >= EVALUATION_STARTS : false
   const replaySkipped = replay?.data?.skipped?.length ?? 0
   // The replay box only accepts hours that the data can cover.
   const replayMax = latest?.data_as_of ? String(latest.data_as_of).slice(0, 16) : undefined
@@ -132,7 +140,9 @@ export default function App() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
         <header className="flex flex-wrap items-start justify-between gap-3 mb-4">
           <div>
-            <h1 className="text-lg font-medium">Marikina River flood prediction</h1>
+            <h1 className="text-lg font-medium">
+              Marikina River near-real-time flood prediction and hotspot mapping
+            </h1>
             <p className="text-xs text-river/60 mt-1">{MODEL_TEXT}</p>
             <p className="text-xs text-river/50 mt-1 font-mono">
               {active
@@ -142,16 +152,16 @@ export default function App() {
                         ? `Replay: data as of ${dataAsOf}`
                         : 'Replay'
                       : dataAsOf
-                      ? `Data as of ${dataAsOf}`
-                      : null,
+                        ? `Data as of ${dataAsOf}`
+                        : null,
                     !replay && lastSweep ? `Last sweep ${lastSweep}` : null,
                     active.data_source ? `Source: ${active.data_source} data` : null,
                   ]
                     .filter(Boolean)
                     .join(' | ')
                 : error
-                ? 'Unable to reach API'
-                : 'Loading...'}
+                  ? 'Unable to reach API'
+                  : 'Loading...'}
             </p>
           </div>
           {health && (
@@ -166,8 +176,11 @@ export default function App() {
         </header>
 
         <div className="rounded-lg bg-risk-alertBg text-risk-alert text-xs px-4 py-3 mb-4">
-          {prototypeNotice(latest?.data_source)}
+          <p>{prototypeNotice(latest?.data_source)}</p>
+          <p className="mt-2">{CRITICAL_NOTE}</p>
         </div>
+
+        <p className="text-[11px] text-river/50 mb-4">{NEAR_REAL_TIME_NOTE}</p>
 
         {tab === 'live' && latest?.source_note && (
           <div className="rounded-lg bg-risk-alertBg text-risk-alert text-xs px-4 py-3 mb-4">
@@ -239,9 +252,7 @@ export default function App() {
                   </button>
                 )}
               </div>
-              {replayError && (
-                <p className="text-xs text-risk-critical mt-2">{replayError}</p>
-              )}
+              {replayError && <p className="text-xs text-risk-critical mt-2">{replayError}</p>}
             </div>
 
             {replay && (
@@ -249,16 +260,23 @@ export default function App() {
                 Replay mode. These are the predictions the models would have made when the data
                 ended at {dataAsOf}. They are past results, not current conditions.
                 {replayInTraining &&
-                  ' This hour is inside the period used to build the models (up to 31 Aug 2025), so it is a demonstration, not a test of the models.'}
+                  ' This hour is inside the period used to build the models (up to 31 Aug 2025), so it is a demonstration only.'}
+                {replayInEvaluation &&
+                  ' This hour is inside the evaluation period of the paper (from 1 July 2026).'}
                 {replaySkipped > 0 &&
                   ` ${replaySkipped} station-horizon combination(s) were skipped because the data had a gap.`}
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <p className="text-sm text-river/60">Forecast horizon</p>
               <HorizonToggle value={horizon} onChange={setHorizon} />
             </div>
+            <p className="text-[11px] text-river/50 mb-4">
+              The forecast starts from the newest complete hour, which is about one to two hours
+              behind the clock, so the real warning time is roughly the horizon minus this delay. The
+              1-hour forecast is close to an estimate of the present time.
+            </p>
 
             {staleCount > 0 && (
               <div className="rounded-lg bg-risk-alertBg text-risk-alert text-xs px-4 py-3 mb-4">

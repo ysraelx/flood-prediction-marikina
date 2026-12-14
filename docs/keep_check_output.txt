@@ -1,0 +1,20 @@
+Feature folder: data\processed\holdout_features
+Keys inside one feature file: features, y_true_norm, datetimes, raw_features, y_labels, keep, is_holdout
+
+=== Hold-out rows (July to 8 November 2026) per station and horizon ===
+              file  rows_total  holdout_rows  holdout_kept  holdout_removed  removed_all_periods
+     Burgos_h1.npz       19733          3143          3092               51                  171
+     Burgos_h3.npz       19731          3143          3090               53                  177
+     Burgos_h6.npz       19728          3143          3087               56                  186
+  Rodriguez_h1.npz       18799          3143          3143                0                 2156
+  Rodriguez_h3.npz       18797          3143          3143                0                 2160
+  Rodriguez_h6.npz       18794          3143          3143                0                 2166
+San_Mateo_1_h1.npz       18965          3143          1618             1525                 3202
+San_Mateo_1_h3.npz       18963          3143          1616             1527                 3214
+San_Mateo_1_h6.npz       18960          3143          1613             1530                 3232
+   Sto_Nino_h1.npz       20047          3143          2816              327                  574
+   Sto_Nino_h3.npz       20045          3143          2816              327                  576
+   Sto_Nino_h6.npz       20042          3143          2816              327                  579
+
+Reference: 131 days x 24 = 3144 hourly rows per station and horizon.
+Stuck periods seen in the hourly file: San Mateo-1 July+August (1488 h), Sto Nino November (192 h) and a 136 h run in October, Burgos one 50 h run in October.

@@ -1,22 +1,27 @@
 # src/api/main.py
 # FastAPI backend for the final system (paper M2, augmented hybrid).
-# Models are loaded once at startup; a prediction sweep runs at startup and then every hour.
+# Models are loaded once at startup.
 #
 # Data source (environment variable FLOOD_DATA_SOURCE):
-#   stored (default)  stored CSV files (data/processed/combined)
-#   live              PAGASA live readings on top of the stored history. If the live feed
-#                     fails, the API keeps using the stored data and says so (source_note).
+#   stored (default)  stored CSV files (data/processed/combined). Prediction sweep every hour.
+#   live              PAGASA live readings on top of the stored history. The feed is checked
+#                     every FLOOD_CHECK_MINUTES (default 10) minutes; a new prediction sweep runs
+#                     only when a new complete hour has arrived. If the live feed fails, the API
+#                     keeps using the stored data and says so (source_note).
 #
 # RUN (project root, venv active):
-#   python -m src.api.main                       (stored)
-#   set FLOOD_DATA_SOURCE=live                   (Windows Command Prompt)
-#   python -m src.api.main                       (live)
+#   python -m src.api.main                (stored)
+#   set FLOOD_DATA_SOURCE=live            (Windows Command Prompt)
+#   python -m src.api.main                (live)
+#
+# Optional settings (live mode): FLOOD_CHECK_MINUTES (default 10), FLOOD_CHECK_OFFSET (default 5,
+# minutes after the hour at which the first check of each hour runs).
 #
 # Endpoints:
-# GET /health         model load status, last sweep, design summary, live status
-# GET /latest         cached predictions for all stations x horizons
-# GET /replay?as_of=  same, computed as if the data ended at that hour
-# POST /predict       fresh prediction for one station and horizon
+#   GET  /health   model load status, last sweep, design summary, live status
+#   GET  /latest   cached predictions for all stations x horizons
+#   GET  /replay?as_of=   same, computed as if the data ended at that hour
+#   POST /predict  fresh prediction for one station and horizon
 
 import os
 import json
@@ -34,6 +39,7 @@ from apscheduler.schedulers.background import BackgroundScheduler
 
 from src.models import final_pipeline as fp
 from src.data import stale
+from src.data import schedule
 from src.data.source import StoredSource
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
@@ -46,6 +52,9 @@ STALE_HOURS = stale.FLAT_HOURS
 
 DATA_SOURCE = os.getenv('FLOOD_DATA_SOURCE', 'stored').strip().lower()
 DATA_DIR = os.getenv('FLOOD_DATA_DIR', fp.DATA_DIR)
+CHECK_MINUTES = int(os.getenv('FLOOD_CHECK_MINUTES', '10'))
+CHECK_OFFSET = int(os.getenv('FLOOD_CHECK_OFFSET', '5'))
+LAG_LOG_PATH = os.path.join('data', 'live', 'lag_log.csv')
 CORS_ORIGINS = [o.strip() for o in os.getenv(
     'FLOOD_CORS_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',') if o.strip()]
 
@@ -53,7 +62,7 @@ app = FastAPI(
     title="Marikina Flood Prediction API",
     description="Flood risk prediction and station-level hotspot mapping, Marikina River "
                 "(augmented hybrid LSTM-Random Forest). Research prototype.",
-    version="2.1.0",
+    version="2.2.0",
 )
 app.add_middleware(CORSMiddleware, allow_origins=CORS_ORIGINS, allow_credentials=True,
                    allow_methods=["*"], allow_headers=["*"])
@@ -63,6 +72,9 @@ SOURCE = None        # StoredSource or LiveSource
 LATEST = {}          # (station, horizon) -> prediction dict
 LATEST_TIME: Optional[datetime] = None
 MANIFEST = {}
+LAST_SWEPT_HOUR = None      # live mode: hour (label) of the data used by the last sweep
+LAST_CHECK: Optional[datetime] = None
+LAST_NEW_HOUR_FOUND = None  # live mode: the newest hour that triggered a sweep
 MODEL_LOCK = threading.Lock()    # TensorFlow models are not used from two threads at once
 STATE_LOCK = threading.Lock()
 REFRESH_LOCK = threading.Lock()  # only one data refresh + sweep at a time
@@ -163,6 +175,7 @@ def store_sweep():
 
 
 def run_scheduled_sweep():
+    """Stored mode: refresh the stored data and sweep (every hour)."""
     if not REFRESH_LOCK.acquire(blocking=False):
         log.info("A refresh is already running; skipping this one")
         return
@@ -176,6 +189,64 @@ def run_scheduled_sweep():
         REFRESH_LOCK.release()
 
 
+# ── Live mode: check every few minutes, sweep only when a new complete hour arrives ──
+
+def log_reading_lag():
+    """Log how far behind the clock the newest REAL (not '-') readings are, and append them to
+    data/live/lag_log.csv. After a day of checks this shows how late PAGASA fills in readings."""
+    try:
+        now = datetime.now()
+        rows = []
+        for kind, attr, col in (('water_level', '_raw_wl', 'water_level'),
+                                ('rainfall', '_raw_rf', 'rainfall_mm')):
+            raw = getattr(SOURCE, attr, None)
+            if raw is None or raw.empty:
+                continue
+            real = raw[raw[col].notna()].copy()
+            real['ts'] = pd.to_datetime(real['datetime'])
+            for name, newest in real.groupby('station_name')['ts'].max().items():
+                rows.append({'checked_at': now.strftime('%Y-%m-%d %H:%M:%S'), 'kind': kind,
+                             'name': name, 'newest_real_reading': newest.strftime('%Y-%m-%d %H:%M'),
+                             'minutes_behind': schedule.minutes_behind(newest, now)})
+        if not rows:
+            return
+        df = pd.DataFrame(rows)
+        os.makedirs(os.path.dirname(LAG_LOG_PATH), exist_ok=True)
+        df.to_csv(LAG_LOG_PATH, mode='a', index=False, header=not os.path.exists(LAG_LOG_PATH))
+        wl = df[df['kind'] == 'water_level']
+        if not wl.empty:
+            log.info("Newest real water level reading is %.0f to %.0f minutes behind the clock "
+                     "(per-station values saved to %s)",
+                     wl['minutes_behind'].min(), wl['minutes_behind'].max(), LAG_LOG_PATH)
+    except Exception as e:  # logging must never break the check
+        log.warning(f"Could not write the lag log: {e}")
+
+
+def check_live():
+    """Read the live feed; make a new prediction only if a new complete hour is available."""
+    global LAST_SWEPT_HOUR, LAST_CHECK, LAST_NEW_HOUR_FOUND
+    if not REFRESH_LOCK.acquire(blocking=False):
+        log.info("A refresh is already running; skipping this check")
+        return
+    try:
+        LAST_CHECK = datetime.now()
+        try:
+            SOURCE.refresh()
+        except Exception as e:
+            log.error(f"Could not refresh data, keeping the previous data: {e}")
+        log_reading_lag()
+        newest = SOURCE.last_hour if getattr(SOURCE, 'live_ok', False) else None
+        if schedule.is_new_hour(LAST_SWEPT_HOUR, newest):
+            log.info(f"New complete hour found: {newest}")
+            store_sweep()
+            LAST_SWEPT_HOUR = newest
+            LAST_NEW_HOUR_FOUND = newest
+        else:
+            log.info(f"No new complete hour (newest in use: {newest}); no new prediction")
+    finally:
+        REFRESH_LOCK.release()
+
+
 @app.on_event("startup")
 def startup_event():
     global SOURCE
@@ -183,22 +254,28 @@ def startup_event():
         raise RuntimeError("FLOOD_DATA_SOURCE must be 'stored' or 'live'")
     load_manifest()
     if DATA_SOURCE == 'live':
-        from src.data.live_source import LiveSource   # imported only in live mode
+        from src.data.live_source import LiveSource  # imported only in live mode
+        minute_field = schedule.cron_minutes(CHECK_MINUTES, CHECK_OFFSET)  # checks the settings
         SOURCE = LiveSource(DATA_DIR)
-        SOURCE.load_stored()          # stored history first, so the API answers at once
+        SOURCE.load_stored()     # stored history first, so the API answers at once
         load_all_models()
-        store_sweep()                 # first result from stored data
-        # first live refresh in the background (about 2 minutes), then every hour
-        scheduler.add_job(run_scheduled_sweep, 'date',
+        store_sweep()            # first result from stored data
+        # first live refresh in the background (about 2.5 minutes), then a check every few minutes
+        scheduler.add_job(check_live, 'date',
                           run_date=datetime.now() + timedelta(seconds=5), id='first_live')
+        scheduler.add_job(check_live, 'cron', minute=minute_field, id='live_check',
+                          max_instances=1, coalesce=True, misfire_grace_time=300)
+        scheduler.start()
+        log.info(f"Scheduler started: live feed checked at minute(s) {minute_field} of every hour "
+                 f"(every {CHECK_MINUTES} min); a new prediction is made when a new complete hour arrives")
     else:
         SOURCE = StoredSource(DATA_DIR)
         SOURCE.refresh()
         load_all_models()
         run_scheduled_sweep()
-    scheduler.add_job(run_scheduled_sweep, 'interval', hours=1, id='hourly_predict')
-    scheduler.start()
-    log.info(f"Scheduler started: predictions refresh hourly (data source: {DATA_SOURCE})")
+        scheduler.add_job(run_scheduled_sweep, 'interval', hours=1, id='hourly_predict')
+        scheduler.start()
+        log.info("Scheduler started: predictions refresh hourly (data source: stored)")
 
 
 @app.on_event("shutdown")
@@ -230,6 +307,12 @@ def parse_time(text: str) -> pd.Timestamp:
 
 @app.get("/health")
 def health():
+    live = getattr(SOURCE, 'status', None)
+    if live is not None and DATA_SOURCE == 'live':
+        live = dict(live)
+        live['check_every_minutes'] = CHECK_MINUTES
+        live['last_check'] = LAST_CHECK.isoformat(timespec='seconds') if LAST_CHECK else None
+        live['last_new_hour_found'] = str(LAST_NEW_HOUR_FOUND) if LAST_NEW_HOUR_FOUND is not None else None
     return {
         'status': 'ok' if len(MODELS) == EXPECTED and LATEST else 'degraded',
         'models_loaded': len(MODELS),
@@ -237,7 +320,7 @@ def health():
         'data_source': SOURCE.name if SOURCE else None,
         'requested_data_source': DATA_SOURCE,
         'source_note': getattr(SOURCE, 'note', None),
-        'live': getattr(SOURCE, 'status', None),
+        'live': live,
         'last_prediction_sweep': LATEST_TIME.isoformat(timespec='seconds') if LATEST_TIME else None,
         'design': {
             'model': 'M2 augmented hybrid (LSTM -> H_aug -> PCA -> Random Forest)',

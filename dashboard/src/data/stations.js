@@ -97,10 +97,3 @@ export const RISK_COLORS = {
 export function getStation(name) {
   return STATIONS.find((s) => s.name === name)
 }
-
-// Label shown in the header. Keep in sync with what the backend really loads.
-export const MODEL_LABEL =
-  'Development build: backend models are being updated to the final M2 design'
-
-export const PROTOTYPE_NOTICE =
-  'Research prototype. It runs on stored PAGASA data, not a live feed, and must not be used for evacuation or emergency decisions. In the 20-run evaluation the mean Critical Recall was about 43%, below the 85% benchmark.'
